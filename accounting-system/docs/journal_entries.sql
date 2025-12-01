@@ -1,0 +1,14 @@
+CREATE TABLE journal_entries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  voucher_id INT,
+  account_id CHAR(36) NOT NULL,
+  entry_type ENUM('DEBIT', 'CREDIT') NOT NULL,
+  amount DECIMAL(15, 2) NOT NULL,
+  prepared_by INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (voucher_id) REFERENCES vouchers(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (account_id) REFERENCES chart_of_accounts(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (prepared_by) REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE
+);
+
+ 

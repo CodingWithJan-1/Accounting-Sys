@@ -1,0 +1,12 @@
+new
+
+CREATE TABLE general_ledger (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  journal_entry_id INT NOT NULL,
+  account_id CHAR(36) NOT NULL,
+  debit DECIMAL(15, 2) DEFAULT 0,
+  credit DECIMAL(15, 2) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (journal_entry_id) REFERENCES journal_entries(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (account_id) REFERENCES chart_of_accounts(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
